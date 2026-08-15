@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../logic/session_controller.dart';
+
+/// A selectable question category. Adding Math later is a one-line entry here.
+class CategoryOption {
+  final String type;
+  final String label;
+  final IconData icon;
+
+  const CategoryOption(this.type, this.label, this.icon);
+}
+
+const List<CategoryOption> kCategoryOptions = [
+  CategoryOption('visual_match', 'Visual Matching', Icons.view_in_ar),
+  // CategoryOption('math', 'Math', Icons.calculate), // Phase 6
+  // CategoryOption('mixed', 'Mixed', Icons.shuffle), // Phase 6
+];
+
+const List<int> kDurationsMinutes = [5, 10, 15, 20];
+
+class SessionSetupScreen extends StatefulWidget {
+  const SessionSetupScreen({super.key});
+
+  @override
+  State<SessionSetupScreen> createState() => _SessionSetupScreenState();
+}
+
+class _SessionSetupScreenState extends State<SessionSetupScreen> {
+  int _categoryIndex = 0;
+  int _durationMinutes = 5;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Practice Session')),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Category', style: theme.textTheme.titleMedium),
+              const SizedBox(height: 12),
+              for (var i = 0; i < kCategoryOptions.length; i++)
+                _CategoryTile(
+                  option: kCategoryOptions[i],
+                  selected: i == _categoryIndex,
+                  onTap: () => setState(() => _categoryIndex = i),
+                ),
+              const SizedBox(height: 24),
+              Text('Duration', style: theme.textTheme.titleMedium),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 12,
+                children: [
+                  for (final m in kDurationsMinutes)
+                    ChoiceChip(
+                      label: Text('$m min'),
+                      selected: _durationMinutes == m,
+                      onSelected: (_) => setState(() => _durationMinutes = m),
+                    ),
+                ],
+              ),
+              const Spacer(),
+              FilledButton(
+                onPressed: () {
+                  final category = kCategoryOptions[_categoryIndex];
+                  context.go(
+                    '/quiz',
+                    extra: SessionConfig(
+                      type: category.type,
+                      seconds: _durationMinutes * 60,
+                    ),
+                  );
+                },
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
+                child: const Text('Start', style: TextStyle(fontSize: 18)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryTile extends StatelessWidget {
+  final CategoryOption option;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _CategoryTile({
+    required this.option,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: selected ? scheme.primaryContainer : scheme.surface,
+            border: Border.all(
+              color: selected ? scheme.primary : scheme.outlineVariant,
+              width: 2,
+            ),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              Icon(option.icon,
+                  color: selected ? scheme.primary : scheme.onSurfaceVariant),
+              const SizedBox(width: 16),
+              Text(option.label, style: Theme.of(context).textTheme.titleMedium),
+              const Spacer(),
+              if (selected)
+                Icon(Icons.check_circle, color: scheme.primary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,3507 @@
+[
+  {
+    "id": "vm-0001",
+    "type": "visual_match",
+    "difficulty": 2,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice C is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 20.0,
+        "y": -30.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0002",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice A is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": -20.0,
+        "y": 30.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0
+            ],
+            [
+              -1,
+              -1,
+              1
+            ],
+            [
+              -1,
+              -2,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              -1,
+              2,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0003",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice D is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 25.0,
+        "y": -45.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              1
+            ],
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              -2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              -2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0004",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice A is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": -25.0,
+        "y": 45.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              -1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0005",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice A is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 15.0,
+        "y": -20.0,
+        "z": 10.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              -1
+            ],
+            [
+              -2,
+              0,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0006",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice B is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 20.0,
+        "y": 35.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -2
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              2,
+              -1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0007",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice B is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 20.0,
+        "y": -30.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0
+            ],
+            [
+              -1,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -2,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              2,
+              1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0008",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice A is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": -20.0,
+        "y": 30.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              -2
+            ],
+            [
+              0,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -2
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              2,
+              -1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0009",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice D is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 25.0,
+        "y": -45.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              1
+            ],
+            [
+              -2,
+              0,
+              1
+            ],
+            [
+              -1,
+              1,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0010",
+    "type": "visual_match",
+    "difficulty": 2,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice C is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": -25.0,
+        "y": 45.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              -1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0011",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice C is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 15.0,
+        "y": -20.0,
+        "z": 10.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -2,
+              -1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              2,
+              1,
+              -1
+            ],
+            [
+              0,
+              0,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0012",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice C is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 20.0,
+        "y": 35.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -2,
+              0,
+              0
+            ],
+            [
+              -2,
+              0,
+              1
+            ],
+            [
+              -2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              -2
+            ],
+            [
+              0,
+              1,
+              -2
+            ],
+            [
+              -1,
+              1,
+              -2
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0013",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice C is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 20.0,
+        "y": -30.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              2,
+              -1,
+              1
+            ],
+            [
+              2,
+              -2,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              -1,
+              -1
+            ],
+            [
+              2,
+              -1,
+              -1
+            ],
+            [
+              2,
+              -2,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0014",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice C is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": -20.0,
+        "y": 30.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              2,
+              -1,
+              0
+            ],
+            [
+              2,
+              -1,
+              1
+            ],
+            [
+              2,
+              -2,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              2
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0015",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice D is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 25.0,
+        "y": -45.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -2,
+              0,
+              0
+            ],
+            [
+              -2,
+              0,
+              1
+            ],
+            [
+              -2,
+              1,
+              1
+            ],
+            [
+              -1,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              -1
+            ],
+            [
+              2,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": 60.0,
+            "z": 15.0
+          },
+          "is_correct": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0016",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice C is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": -25.0,
+        "y": 45.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              1,
+              0,
+              -2
+            ],
+            [
+              1,
+              -1,
+              -2
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": 25.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0017",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice B is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 15.0,
+        "y": -20.0,
+        "z": 10.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              0,
+              1,
+              -1
+            ],
+            [
+              1,
+              2,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              2,
+              1,
+              -1
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": -15.0,
+            "y": 55.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vm-0018",
+    "type": "visual_match",
+    "difficulty": 3,
+    "tags": [
+      "rotation",
+      "cubes"
+    ],
+    "explanation": "Rotate the base figure mentally and match its shape. Choice A is the same figure reoriented; the other choices are structurally different (mirrored, missing a cube, or with a cube moved).",
+    "payload": {
+      "base_cubes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "prompt_rotation": {
+        "x": 20.0,
+        "y": 35.0,
+        "z": 0.0
+      },
+      "choices": [
+        {
+          "id": "A",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              -1,
+              -1
+            ],
+            [
+              0,
+              -2,
+              -1
+            ],
+            [
+              1,
+              -2,
+              -1
+            ],
+            [
+              1,
+              -2,
+              0
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -2,
+              1,
+              0
+            ],
+            [
+              -2,
+              1,
+              1
+            ],
+            [
+              -2,
+              0,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "cubes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "cubes": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "rotation": {
+            "x": 20.0,
+            "y": -70.0,
+            "z": 0.0
+          },
+          "is_correct": false
+        }
+      ]
+    }
+  }
+]
