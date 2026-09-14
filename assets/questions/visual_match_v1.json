@@ -61,7 +61,8 @@
             "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "B",
@@ -92,7 +93,8 @@
             "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "C",
@@ -123,7 +125,8 @@
             "y": 60.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "D",
@@ -154,7 +157,8 @@
             "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         }
       ]
     }
@@ -236,7 +240,8 @@
             "y": -60.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "B",
@@ -267,7 +272,8 @@
             "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "C",
@@ -303,7 +309,8 @@
             "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "D",
@@ -339,7 +346,8 @@
             "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         }
       ]
     }
@@ -382,8 +390,8 @@
         ]
       ],
       "prompt_rotation": {
-        "x": 25.0,
-        "y": -45.0,
+        "x": 20.0,
+        "y": -30.0,
         "z": 0.0
       },
       "choices": [
@@ -412,11 +420,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
-            "z": 15.0
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "B",
@@ -448,11 +457,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
-            "z": 15.0
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "C",
@@ -484,11 +494,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
-            "z": 15.0
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "D",
@@ -520,11 +531,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
-            "z": 15.0
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         }
       ]
     }
@@ -606,7 +618,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "B",
@@ -642,7 +655,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "C",
@@ -678,7 +692,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "D",
@@ -709,7 +724,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         }
       ]
     }
@@ -787,11 +803,12 @@
             ]
           ],
           "rotation": {
-            "x": -15.0,
-            "y": 55.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "B",
@@ -818,11 +835,12 @@
             ]
           ],
           "rotation": {
-            "x": -15.0,
-            "y": 55.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "C",
@@ -854,11 +872,12 @@
             ]
           ],
           "rotation": {
-            "x": -15.0,
-            "y": 55.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "D",
@@ -890,11 +909,12 @@
             ]
           ],
           "rotation": {
-            "x": -15.0,
-            "y": 55.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         }
       ]
     }
@@ -971,7 +991,8 @@
             "y": -70.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "B",
@@ -1007,7 +1028,8 @@
             "y": -70.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "C",
@@ -1043,7 +1065,8 @@
             "y": -70.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "D",
@@ -1079,7 +1102,8 @@
             "y": -70.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         }
       ]
     }
@@ -1171,7 +1195,8 @@
             "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "B",
@@ -1212,7 +1237,8 @@
             "y": 60.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "C",
@@ -1248,7 +1274,8 @@
             "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "D",
@@ -1289,7 +1316,8 @@
             "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         }
       ]
     }
@@ -1377,11 +1405,12 @@
             ]
           ],
           "rotation": {
-            "x": -20.0,
-            "y": -60.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "B",
@@ -1418,11 +1447,12 @@
             ]
           ],
           "rotation": {
-            "x": -20.0,
-            "y": -60.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "C",
@@ -1454,11 +1484,12 @@
             ]
           ],
           "rotation": {
-            "x": -20.0,
-            "y": -60.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "D",
@@ -1495,11 +1526,12 @@
             ]
           ],
           "rotation": {
-            "x": -20.0,
-            "y": -60.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         }
       ]
     }
@@ -1572,11 +1604,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
-            "z": 15.0
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "B",
@@ -1608,11 +1641,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
-            "z": 15.0
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "C",
@@ -1644,11 +1678,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
-            "z": 15.0
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "D",
@@ -1680,11 +1715,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
-            "z": 15.0
+            "x": -20.0,
+            "y": -60.0,
+            "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         }
       ]
     }
@@ -1751,7 +1787,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "B",
@@ -1782,7 +1819,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "C",
@@ -1813,7 +1851,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "D",
@@ -1844,7 +1883,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         }
       ]
     }
@@ -1932,11 +1972,12 @@
             ]
           ],
           "rotation": {
-            "x": -15.0,
-            "y": 55.0,
+            "x": -20.0,
+            "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "B",
@@ -1968,11 +2009,12 @@
             ]
           ],
           "rotation": {
-            "x": -15.0,
-            "y": 55.0,
+            "x": -20.0,
+            "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "C",
@@ -2009,11 +2051,12 @@
             ]
           ],
           "rotation": {
-            "x": -15.0,
-            "y": 55.0,
+            "x": -20.0,
+            "y": -60.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "D",
@@ -2050,11 +2093,12 @@
             ]
           ],
           "rotation": {
-            "x": -15.0,
-            "y": 55.0,
+            "x": -20.0,
+            "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         }
       ]
     }
@@ -2136,7 +2180,8 @@
             "y": -70.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "B",
@@ -2167,7 +2212,8 @@
             "y": -70.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "C",
@@ -2203,7 +2249,8 @@
             "y": -70.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "D",
@@ -2239,7 +2286,8 @@
             "y": -70.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         }
       ]
     }
@@ -2327,11 +2375,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
+            "x": -20.0,
+            "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "B",
@@ -2368,11 +2417,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
+            "x": -20.0,
+            "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "C",
@@ -2409,11 +2459,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
+            "x": -20.0,
+            "y": -60.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "D",
@@ -2445,11 +2496,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": 60.0,
+            "x": -20.0,
+            "y": -60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         }
       ]
     }
@@ -2537,11 +2589,12 @@
             ]
           ],
           "rotation": {
-            "x": -20.0,
-            "y": -60.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "B",
@@ -2578,11 +2631,12 @@
             ]
           ],
           "rotation": {
-            "x": -20.0,
-            "y": -60.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "C",
@@ -2619,11 +2673,12 @@
             ]
           ],
           "rotation": {
-            "x": -20.0,
-            "y": -60.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "D",
@@ -2655,11 +2710,12 @@
             ]
           ],
           "rotation": {
-            "x": -20.0,
-            "y": -60.0,
+            "x": 20.0,
+            "y": 60.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         }
       ]
     }
@@ -2707,8 +2763,8 @@
         ]
       ],
       "prompt_rotation": {
-        "x": 25.0,
-        "y": -45.0,
+        "x": 20.0,
+        "y": -30.0,
         "z": 0.0
       },
       "choices": [
@@ -2751,7 +2807,8 @@
             "y": 60.0,
             "z": 15.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "B",
@@ -2792,7 +2849,8 @@
             "y": 60.0,
             "z": 15.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "C",
@@ -2828,7 +2886,8 @@
             "y": 60.0,
             "z": 15.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         },
         {
           "id": "D",
@@ -2869,7 +2928,8 @@
             "y": 60.0,
             "z": 15.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         }
       ]
     }
@@ -2961,7 +3021,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "B",
@@ -3002,7 +3063,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "C",
@@ -3043,7 +3105,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "D",
@@ -3079,7 +3142,8 @@
             "y": 30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         }
       ]
     }
@@ -3171,7 +3235,8 @@
             "y": 55.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "B",
@@ -3212,7 +3277,8 @@
             "y": 55.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "C",
@@ -3253,7 +3319,8 @@
             "y": 55.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "D",
@@ -3289,7 +3356,8 @@
             "y": 55.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         }
       ]
     }
@@ -3377,11 +3445,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": -70.0,
+            "x": 15.0,
+            "y": -30.0,
             "z": 0.0
           },
-          "is_correct": true
+          "is_correct": true,
+          "algorithm": "rotation"
         },
         {
           "id": "B",
@@ -3418,11 +3487,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": -70.0,
+            "x": 15.0,
+            "y": -30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "mirror"
         },
         {
           "id": "C",
@@ -3459,11 +3529,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": -70.0,
+            "x": 15.0,
+            "y": -30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "shift"
         },
         {
           "id": "D",
@@ -3495,11 +3566,12 @@
             ]
           ],
           "rotation": {
-            "x": 20.0,
-            "y": -70.0,
+            "x": 15.0,
+            "y": -30.0,
             "z": 0.0
           },
-          "is_correct": false
+          "is_correct": false,
+          "algorithm": "subtraction"
         }
       ]
     }

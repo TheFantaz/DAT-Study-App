@@ -60,6 +60,8 @@ sealed class QuestionPayload {
     switch (type) {
       case 'visual_match':
         return VisualMatchPayload.fromJson(json);
+      case 'angle_ranking':
+        return AngleRankingPayload.fromJson(json);
       case 'math':
         return MathPayload.fromJson(json);
       default:
@@ -74,6 +76,37 @@ sealed class QuestionPayload {
   int get correctAnswerIndex;
 
   Map<String, dynamic> toJson();
+}
+
+/// The algorithm that produced a Visual Matching choice from the base figure.
+///
+/// Persisted per choice in the seed JSON so the UI (debug builds) and tests
+/// can show/verify exactly how each box was generated.
+enum ChoiceAlgorithm {
+  /// Correct answer: a non-identity lattice rotation of the base figure.
+  rotation('rotate'),
+
+  /// Mirror distractor: a single-axis reflection (chirality flip).
+  mirror('flip'),
+
+  /// Subtraction distractor: one (leaf) cube removed.
+  subtraction('remove'),
+
+  /// Shift distractor: one cube moved to an adjacent empty cell.
+  shift('shift'),
+
+  /// Legacy or hand-written data that carries no algorithm field.
+  unknown('?');
+
+  const ChoiceAlgorithm(this.label);
+
+  /// Short human-readable name used in debug badges.
+  final String label;
+
+  static ChoiceAlgorithm fromJson(String? value) => values.firstWhere(
+        (a) => a.name == value,
+        orElse: () => ChoiceAlgorithm.unknown,
+      );
 }
 
 /// PAT-style View Recognition figure: a cube set shown at a fixed orientation
@@ -123,29 +156,116 @@ class VisualChoice {
   final Rotation rotation;
   final bool isCorrect;
 
+  /// How this choice was generated from the base figure ([ChoiceAlgorithm]).
+  final ChoiceAlgorithm algorithm;
+
   const VisualChoice({
     required this.id,
     required this.cubes,
     required this.rotation,
     required this.isCorrect,
+    this.algorithm = ChoiceAlgorithm.unknown,
   });
 
-  factory VisualChoice.fromJson(Map<String, dynamic> json) => VisualChoice(
-        id: json['id'] as String,
-        cubes: (json['cubes'] as List<dynamic>)
-            .map((e) => Cube.fromJson(e as List<dynamic>))
-            .toList(),
-        rotation:
-            Rotation.fromJson((json['rotation'] as Map<String, dynamic>?) ?? const {}),
-        isCorrect: json['is_correct'] as bool? ?? false,
-      );
+  factory VisualChoice.fromJson(Map<String, dynamic> json) {
+    var algorithm = ChoiceAlgorithm.fromJson(json['algorithm'] as String?);
+    // Legacy data without an algorithm field: by spec the correct choice is
+    // always a rotation, so fall back to that rather than "?".
+    if (algorithm == ChoiceAlgorithm.unknown &&
+        (json['is_correct'] as bool? ?? false)) {
+      algorithm = ChoiceAlgorithm.rotation;
+    }
+    return VisualChoice(
+      id: json['id'] as String,
+      cubes: (json['cubes'] as List<dynamic>)
+          .map((e) => Cube.fromJson(e as List<dynamic>))
+          .toList(),
+      rotation:
+          Rotation.fromJson((json['rotation'] as Map<String, dynamic>?) ?? const {}),
+      isCorrect: json['is_correct'] as bool? ?? false,
+      algorithm: algorithm,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
         'cubes': [for (final c in cubes) c.toJson()],
         'rotation': rotation.toJson(),
         'is_correct': isCorrect,
+        'algorithm': algorithm.name,
       };
+}
+
+/// PAT-style Angle Ranking: four angles labeled 1-4 (index i ↔ label i+1);
+/// the correct answer is the permutation that ranks them from smallest to
+/// largest. The choices are permutations written like "2-1-3-4".
+class AngleRankingPayload extends QuestionPayload {
+  /// Angle measures in degrees; [angles][i] belongs to the angle labeled i+1.
+  /// Every measure is strictly below 180.
+  final List<double> angles;
+
+  /// Whether all four wedges share a common base ray (easier to compare).
+  final bool sharedLines;
+
+  /// Display orientation of each wedge, in degrees: the whole figure is
+  /// rotated about its own center (so it stays in place). 0 = canonical
+  /// orientation. At least two angles per question are typically rotated so
+  /// the set does not share one obvious orientation.
+  final List<double> rotations;
+
+  /// The four answer permutations, e.g. ["1-2-3-4", "2-1-3-4", ...].
+  final List<String> choices;
+
+  /// Index into [choices] of the correct ranking (smallest -> largest).
+  final int correctIndex;
+
+  const AngleRankingPayload({
+    required this.angles,
+    required this.sharedLines,
+    required this.choices,
+    required this.correctIndex,
+    this.rotations = const [],
+  });
+
+  factory AngleRankingPayload.fromJson(Map<String, dynamic> json) =>
+      AngleRankingPayload(
+        angles: (json['angles'] as List<dynamic>? ?? const [])
+            .map((e) => (e as num).toDouble())
+            .toList(),
+        sharedLines: json['shared_lines'] as bool? ?? false,
+        rotations: (json['rotations'] as List<dynamic>? ?? const [])
+            .map((e) => (e as num).toDouble())
+            .toList(),
+        choices: (json['choices'] as List<dynamic>?)?.cast<String>() ??
+            const [],
+        correctIndex: (json['correct_index'] as num?)?.toInt() ?? 0,
+      );
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'angles': angles,
+        'shared_lines': sharedLines,
+        'rotations': rotations,
+        'choices': choices,
+        'correct_index': correctIndex,
+      };
+
+  /// The display rotation of the angle labeled [label] (1-based), 0 if the
+  /// payload carries no rotation data (legacy content).
+  double rotationFor(int label) =>
+      label >= 1 && label <= rotations.length ? rotations[label - 1] : 0;
+
+  /// The labels (1-4) in increasing angle order, e.g. "2-1-3-4".
+  String get correctRanking => choices[correctIndex];
+
+  @override
+  int get choiceCount => choices.length;
+
+  @override
+  bool isCorrectAnswer(int index) => index == correctIndex;
+
+  @override
+  int get correctAnswerIndex => correctIndex;
 }
 
 /// Schema-only placeholder for the Math content pack (built in Phase 6). Kept

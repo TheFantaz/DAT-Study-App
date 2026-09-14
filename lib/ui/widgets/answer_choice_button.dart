@@ -13,6 +13,12 @@ enum ChoiceVisualState {
 class AnswerChoiceButton extends StatelessWidget {
   final Widget child;
   final String? label;
+
+  /// Optional small chip (top-right, opposite [label]) describing the choice,
+  /// e.g. the algorithm that produced a visual-match distractor. Debug-only
+  /// callers should pass null in release builds.
+  final String? caption;
+
   final ChoiceVisualState state;
   final VoidCallback? onTap;
   final bool enabled;
@@ -22,6 +28,7 @@ class AnswerChoiceButton extends StatelessWidget {
     required this.child,
     required this.state,
     this.label,
+    this.caption,
     this.onTap,
     this.enabled = true,
   });
@@ -80,6 +87,25 @@ class AnswerChoiceButton extends StatelessWidget {
                         .textTheme
                         .titleSmall
                         ?.copyWith(color: labelColor, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              if (caption != null)
+                Positioned(
+                  top: 4,
+                  right: 6,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHighest.withValues(alpha: 0.9),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      caption!,
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelSmall
+                          ?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
                   ),
                 ),
             ],

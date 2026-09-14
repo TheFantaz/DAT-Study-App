@@ -44,14 +44,15 @@ class CubeFigurePainter extends CustomPainter {
     if (cubes.isEmpty) return;
 
     // Transform every cube corner once, to derive a stable bounding box.
-    final allPoints = <_Vec3>[];
+    final allPoints = <Vec3>[];
     final faces = <_Face>[];
     for (final cube in cubes) {
-      final corners = _cubeCorners(cube);
-      for (final c in corners) {
-        allPoints.add(_rotate(c, rotation));
+      for (final c in cubeCorners(cube)) {
+        allPoints.add(rotateDisplay(c, rotation));
       }
-      faces.addAll(_cubeFaces(cube));
+      for (final f in cubeFaces(cube)) {
+        faces.add(_Face(f.vertices, f.normal, _fillFor(f.normal), _strokeColor));
+      }
     }
 
     if (allPoints.isEmpty) return;
@@ -75,7 +76,7 @@ class CubeFigurePainter extends CustomPainter {
     final centerX = size.width / 2;
     final centerY = size.height / 2;
 
-    Offset project(_Vec3 p) => Offset(
+    Offset project(Vec3 p) => Offset(
           centerX + (p.x - (minX + maxX) / 2) * scale,
           centerY + (p.y - (minY + maxY) / 2) * scale,
         );
@@ -84,9 +85,9 @@ class CubeFigurePainter extends CustomPainter {
     // by average depth.
     final visible = <_VisibleFace>[];
     for (final face in faces) {
-      final normal = _rotate(face.normal, rotation);
+      final normal = rotateDisplay(face.normal, rotation);
       if (normal.z <= 0) continue;
-      final pts = [for (final v in face.vertices) _rotate(v, rotation)];
+      final pts = [for (final v in face.vertices) rotateDisplay(v, rotation)];
       var depth = 0.0;
       for (final p in pts) {
         depth += p.z;
@@ -130,32 +131,40 @@ class CubeFigurePainter extends CustomPainter {
       oldDelegate.cubes != cubes || oldDelegate.rotation != rotation;
 }
 
-// --- 3D primitives -------------------------------------------------------
-
-class _Vec3 {
-  final double x;
-  final double y;
-  final double z;
-  const _Vec3(this.x, this.y, this.z);
-}
+// --- Renderer-only pieces ---------------------------------------------------
+//
+// The 3D math (corners, faces, rotation) lives in `models/geometry.dart` so
+// the occlusion analysis used by the seed generator describes exactly what
+// this renderer draws; only colors stay here.
 
 class _Face {
-  final List<_Vec3> vertices;
-  final _Vec3 normal;
+  final List<Vec3> vertices;
+  final Vec3 normal;
   final Color fill;
   final Color stroke;
   const _Face(this.vertices, this.normal, this.fill, this.stroke);
 }
 
 class _VisibleFace {
-  final List<_Vec3> points;
+  final List<Vec3> points;
   final double depth;
   final Color fill;
   final Color stroke;
   const _VisibleFace(this.points, this.depth, this.fill, this.stroke);
 }
 
-// Face palette by local normal direction: top brightest, side darkest.
+/// Fill color for a face by its local (unrotated) normal direction: top
+/// brightest, side darkest.
+Color _fillFor(Vec3 normal) {
+  if (normal.z < 0) return _bottomFill;
+  if (normal.z > 0) return _topFill;
+  if (normal.y < 0) return _backFill;
+  if (normal.y > 0) return _frontFill;
+  if (normal.x < 0) return _leftFill;
+  return _rightFill;
+}
+
+// Face palette by local normal direction.
 const Color _topFill = Color(0xFFC5CAE9);
 const Color _frontFill = Color(0xFF9FA8DA);
 const Color _rightFill = Color(0xFF7986CB);
@@ -163,70 +172,3 @@ const Color _bottomFill = Color(0xFF5C6BC0);
 const Color _backFill = Color(0xFF8C9AD8);
 const Color _leftFill = Color(0xFF6E7BC0);
 const Color _strokeColor = Color(0xFF303F9F);
-
-const double _half = 0.5;
-
-List<_Vec3> _cubeCorners(Cube cube) {
-  final x = cube.x.toDouble();
-  final y = cube.y.toDouble();
-  final z = cube.z.toDouble();
-  return [
-    _Vec3(x - _half, y - _half, z - _half),
-    _Vec3(x + _half, y - _half, z - _half),
-    _Vec3(x + _half, y + _half, z - _half),
-    _Vec3(x - _half, y + _half, z - _half),
-    _Vec3(x - _half, y - _half, z + _half),
-    _Vec3(x + _half, y - _half, z + _half),
-    _Vec3(x + _half, y + _half, z + _half),
-    _Vec3(x - _half, y + _half, z + _half),
-  ];
-}
-
-List<_Face> _cubeFaces(Cube cube) {
-  final c = _cubeCorners(cube);
-  // Corner indices per face (winding arbitrary for convex quads).
-  return [
-    _Face([c[0], c[1], c[2], c[3]], const _Vec3(0, 0, -1), _bottomFill,
-        _strokeColor),
-    _Face([c[4], c[5], c[6], c[7]], const _Vec3(0, 0, 1), _topFill, _strokeColor),
-    _Face([c[0], c[1], c[5], c[4]], const _Vec3(0, -1, 0), _backFill,
-        _strokeColor),
-    _Face([c[3], c[2], c[6], c[7]], const _Vec3(0, 1, 0), _frontFill,
-        _strokeColor),
-    _Face([c[0], c[3], c[7], c[4]], const _Vec3(-1, 0, 0), _leftFill,
-        _strokeColor),
-    _Face([c[1], c[2], c[6], c[5]], const _Vec3(1, 0, 0), _rightFill,
-        _strokeColor),
-  ];
-}
-
-/// Applies the display rotation `R = Rz * Ry * Rx` to [v].
-_Vec3 _rotate(_Vec3 v, Rotation r) {
-  final rx = r.x * math.pi / 180.0;
-  final ry = r.y * math.pi / 180.0;
-  final rz = r.z * math.pi / 180.0;
-
-  var p = v;
-  p = _rotX(p, rx);
-  p = _rotY(p, ry);
-  p = _rotZ(p, rz);
-  return p;
-}
-
-_Vec3 _rotX(_Vec3 v, double a) {
-  final c = math.cos(a);
-  final s = math.sin(a);
-  return _Vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z);
-}
-
-_Vec3 _rotY(_Vec3 v, double a) {
-  final c = math.cos(a);
-  final s = math.sin(a);
-  return _Vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z);
-}
-
-_Vec3 _rotZ(_Vec3 v, double a) {
-  final c = math.cos(a);
-  final s = math.sin(a);
-  return _Vec3(c * v.x - s * v.y, s * v.x + c * v.y, v.z);
-}

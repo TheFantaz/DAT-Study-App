@@ -14,6 +14,7 @@ import '../models/question.dart';
 class QuestionRepository {
   static const List<String> _contentFiles = [
     'assets/questions/visual_match_v1.json',
+    'assets/questions/angle_ranking_v1.json',
     // 'assets/questions/math_v1.json', // Phase 6
   ];
 

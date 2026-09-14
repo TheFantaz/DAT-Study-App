@@ -96,6 +96,81 @@ void main() {
     }
   });
 
+  test('every choice records the algorithm that produced it', () {
+    for (final q in questions) {
+      final payload = q.payload as VisualMatchPayload;
+      for (final c in payload.choices) {
+        expect(c.algorithm, isNot(ChoiceAlgorithm.unknown),
+            reason: '${q.id}: choice ${c.id} has no algorithm recorded');
+      }
+    }
+  });
+
+  test('each question uses exactly one of each algorithm', () {
+    for (final q in questions) {
+      final payload = q.payload as VisualMatchPayload;
+      final used = payload.choices.map((c) => c.algorithm).toSet();
+      expect(used, {
+        ChoiceAlgorithm.rotation,
+        ChoiceAlgorithm.mirror,
+        ChoiceAlgorithm.subtraction,
+        ChoiceAlgorithm.shift,
+      }, reason: '${q.id} should contain one rotate/flip/remove/shift choice');
+    }
+  });
+
+  test('recorded algorithm matches the choice geometry', () {
+    for (final q in questions) {
+      final payload = q.payload as VisualMatchPayload;
+      for (final c in payload.choices) {
+        final role = _roleOf(payload.baseCubes, c.cubes);
+        final base = payload.baseCubes;
+        switch (c.algorithm) {
+          case ChoiceAlgorithm.rotation:
+            expect(c.isCorrect, isTrue,
+                reason: '${q.id}: ${c.id} recorded as rotation but not correct');
+            expect(role, 'rotation',
+                reason: '${q.id}: ${c.id} recorded as rotation but geometry says '
+                    '$role');
+          case ChoiceAlgorithm.mirror:
+            expect(role, 'mirror',
+                reason: '${q.id}: ${c.id} recorded as flip but geometry says '
+                    '$role');
+          case ChoiceAlgorithm.subtraction:
+            expect(c.cubes.length, base.length - 1,
+                reason: '${q.id}: ${c.id} recorded as remove but has '
+                    '${c.cubes.length} cubes (base has ${base.length})');
+          case ChoiceAlgorithm.shift:
+            expect(c.cubes.length, base.length,
+                reason: '${q.id}: ${c.id} recorded as shift but has '
+                    '${c.cubes.length} cubes (base has ${base.length})');
+            expect(role == 'shift' || role == 'mirror', isTrue,
+                reason: '${q.id}: ${c.id} recorded as shift but geometry says '
+                    '$role');
+          case ChoiceAlgorithm.unknown:
+            fail('${q.id}: ${c.id} has unknown algorithm');
+        }
+      }
+    }
+  });
+
+  test('algorithm round-trips through JSON serialization', () {
+    final payload = (questions.first.payload as VisualMatchPayload);
+    final original = payload.choices.first;
+    final roundTripped = VisualChoice.fromJson(original.toJson());
+    expect(roundTripped.algorithm, original.algorithm);
+    expect(roundTripped.isCorrect, original.isCorrect);
+    expect(roundTripped.id, original.id);
+
+    // Legacy JSON without an algorithm field: correct -> rotation, others -> ?.
+    final legacy = Map<String, dynamic>.of(original.toJson())..remove('algorithm');
+    final legacyCorrect =
+        VisualChoice.fromJson({...legacy, 'is_correct': true});
+    final legacyWrong = VisualChoice.fromJson({...legacy, 'is_correct': false});
+    expect(legacyCorrect.algorithm, ChoiceAlgorithm.rotation);
+    expect(legacyWrong.algorithm, ChoiceAlgorithm.unknown);
+  });
+
   // Always prints a per-choice breakdown so any problem can be pinpointed to a
   // specific choice letter, distractor type, and cube set.
   test('diagnostic: print every question and choice role', () {

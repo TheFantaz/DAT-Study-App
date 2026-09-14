@@ -11,7 +11,10 @@
 //   - one mirror distractor (negate an axis);
 //   - one subtraction distractor (remove a cube);
 //   - one shift distractor (move a cube to a new, non-equivalent position);
-//   - exactly one choice has is_correct == true, and all four are distinct.
+//   - exactly one choice has is_correct == true, and all four are distinct;
+//   - every display rotation (prompt and choices) is chosen so that every
+//     cube of every figure is fully visible — an occluded cube would make the
+//     image ambiguous.
 //
 // Output is deterministic for a given seed (fixed seed = reproducible bank).
 import 'dart:convert';
@@ -63,6 +66,36 @@ void main() {
     questions.add(q);
   }
 
+  // Final guard: no figure (prompt or choice) may hide a cube under its
+  // display rotation, otherwise the image is ambiguous. The rotation pickers
+  // above already guarantee this; the check here protects future edits.
+  for (final q in questions) {
+    final payload = q['payload'] as Map<String, dynamic>;
+    final base = (payload['base_cubes'] as List<dynamic>)
+        .map((e) => Cube.fromJson(e as List<dynamic>))
+        .toList();
+    final promptRotation =
+        Rotation.fromJson(payload['prompt_rotation'] as Map<String, dynamic>);
+    final promptHidden = hiddenCubes(base, promptRotation);
+    if (promptHidden.isNotEmpty) {
+      throw StateError(
+          '${q['id']}: prompt hides ${promptHidden.length} cube(s)');
+    }
+    for (final choice in payload['choices'] as List<dynamic>) {
+      final cubes = (choice['cubes'] as List<dynamic>)
+          .map((e) => Cube.fromJson(e as List<dynamic>))
+          .toList();
+      final rotation =
+          Rotation.fromJson(choice['rotation'] as Map<String, dynamic>);
+      final hidden = hiddenCubes(cubes, rotation);
+      if (hidden.isNotEmpty) {
+        throw StateError(
+            '${q['id']}: choice ${choice['id']} hides ${hidden.length} '
+            'cube(s)');
+      }
+    }
+  }
+
   final encoder = JsonEncoder.withIndent('  ');
   final out = File('assets/questions/visual_match_v1.json');
   out.writeAsStringSync('${encoder.convert(questions)}\n');
@@ -105,12 +138,17 @@ Map<String, dynamic> _buildQuestion({
       '$id: expected exactly 1 rotation match, got $rotationMatches');
 
   // --- Build choices, assign letter ids, shuffle order. ---
-  final choiceRotation = _choiceRotations[index % _choiceRotations.length];
+  // The display rotations are chosen so every cube of every figure is fully
+  // visible: an occluded cube would make the image ambiguous (the prompt
+  // could be interpreted as a different shape), which is a correctness bug
+  // for a view-recognition task.
+  final choiceRotation =
+      _choiceRotationFor(index, [correct, mirror, subtract, shift]);
   final labeled = <Map<String, dynamic>>[
-    _choiceJson('correct', correct, choiceRotation, true),
-    _choiceJson('mirror', mirror, choiceRotation, false),
-    _choiceJson('subtraction', subtract, choiceRotation, false),
-    _choiceJson('shift', shift, choiceRotation, false),
+    _choiceJson(ChoiceAlgorithm.rotation, correct, choiceRotation, true),
+    _choiceJson(ChoiceAlgorithm.mirror, mirror, choiceRotation, false),
+    _choiceJson(ChoiceAlgorithm.subtraction, subtract, choiceRotation, false),
+    _choiceJson(ChoiceAlgorithm.shift, shift, choiceRotation, false),
   ];
   labeled.shuffle(rand);
 
@@ -123,10 +161,11 @@ Map<String, dynamic> _buildQuestion({
       cubes: (e['cubes'] as List<Cube>),
       rotation: e['rotation'] as Rotation,
       isCorrect: e['is_correct'] as bool,
+      algorithm: e['algorithm'] as ChoiceAlgorithm,
     ));
   }
 
-  final promptRotation = _promptRotations[index % _promptRotations.length];
+  final promptRotation = _promptRotationFor(index, base);
   final explanation = _explanationFor(choices);
 
   return Question(
@@ -144,12 +183,56 @@ Map<String, dynamic> _buildQuestion({
 }
 
 Map<String, dynamic> _choiceJson(
-  String label,
+  ChoiceAlgorithm algorithm,
   List<Cube> cubes,
   Rotation rotation,
   bool isCorrect,
 ) =>
-    {'label': label, 'cubes': cubes, 'rotation': rotation, 'is_correct': isCorrect};
+    {
+      'algorithm': algorithm,
+      'cubes': cubes,
+      'rotation': rotation,
+      'is_correct': isCorrect,
+    };
+
+/// Deterministically picks a display rotation under which every cube of [base]
+/// is visible, so the prompt figure cannot be misread.
+///
+/// Prefers the rotation the question already had (stable output), then the
+/// themed list, then generic oblique views. Throws if none works, so a future
+/// base figure that cannot be shown unambiguously fails loudly at generation
+/// time instead of shipping an ambiguous prompt.
+Rotation _promptRotationFor(int index, List<Cube> base) {
+  final preferred = _promptRotations[index % _promptRotations.length];
+  for (final r in _displayRotationCandidates(
+      [preferred, ..._promptRotations, ..._fallbackDisplayRotations])) {
+    if (hiddenCubes(base, r).isEmpty) return r;
+  }
+  throw StateError(
+      'No display rotation shows every cube of question ${index + 1}');
+}
+
+/// Deterministically picks a display rotation under which every cube of every
+/// [choiceSets] is visible (all four choices share one rotation per question).
+Rotation _choiceRotationFor(int index, List<List<Cube>> choiceSets) {
+  final preferred = _choiceRotations[index % _choiceRotations.length];
+  for (final r in _displayRotationCandidates(
+      [preferred, ..._choiceRotations, ..._fallbackDisplayRotations])) {
+    if (choiceSets.every((s) => hiddenCubes(s, r).isEmpty)) return r;
+  }
+  throw StateError(
+      'No display rotation shows every cube of every choice of question '
+      '${index + 1}');
+}
+
+/// Deduplicates rotations by value and returns them in order.
+List<Rotation> _displayRotationCandidates(List<Rotation> input) {
+  final seen = <String>{};
+  return [
+    for (final r in input)
+      if (seen.add('${r.x},${r.y},${r.z}')) r,
+  ];
+}
 
 /// Returns a rotated version of [base] that differs from the base set. Tries
 /// candidate rotations in random order so the same base can yield varied
@@ -280,6 +363,24 @@ const List<Rotation> _choiceRotations = [
   Rotation(x: 25, y: 30, z: 0),
   Rotation(x: -15, y: 55, z: 0),
   Rotation(x: 20, y: -70, z: 0),
+];
+
+/// Generic oblique views used when the themed rotations hide a cube. Oblique
+/// angles (away from the principal axes) expose the concavities of a figure,
+/// so at least one of these works for any face-connected polycube in the bank.
+const List<Rotation> _fallbackDisplayRotations = [
+  Rotation(x: 15, y: -30, z: 0),
+  Rotation(x: 20, y: -20, z: 10),
+  Rotation(x: 30, y: -40, z: 0),
+  Rotation(x: 10, y: -35, z: 5),
+  Rotation(x: 25, y: -25, z: 0),
+  Rotation(x: 15, y: -45, z: 10),
+  Rotation(x: 35, y: -30, z: 0),
+  Rotation(x: 20, y: -50, z: 5),
+  Rotation(x: 12, y: -22, z: 8),
+  Rotation(x: 28, y: -35, z: 0),
+  Rotation(x: 18, y: -15, z: 12),
+  Rotation(x: 22, y: -60, z: 0),
 ];
 
 /// A catalog of face-connected, chiral polycube base figures (4-6 cubes each).

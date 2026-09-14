@@ -121,33 +121,21 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: theme.colorScheme.outlineVariant),
                 ),
-                child: questionPromptView(question, size: 220),
+                child: questionPromptView(context, question, size: 220),
               ),
             ),
             const SizedBox(height: 16),
             Text(
-              'Which figure matches the prompt, just rotated?',
+              questionPromptInstruction(question),
               style: theme.textTheme.titleSmall,
             ),
             const SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.05,
-              children: [
-                for (var i = 0; i < question.choiceCount; i++)
-                  AnswerChoiceButton(
-                    label: choiceLabel(i),
-                    state: _stateFor(session, i),
-                    enabled: selectedIndex == null,
-                    onTap: () =>
-                        ref.read(sessionControllerProvider.notifier).answer(i),
-                    child: questionChoiceView(question, i, size: 140),
-                  ),
-              ],
+            QuestionAnswerGrid(
+              question: question,
+              enabled: selectedIndex == null,
+              stateFor: (i) => _stateFor(session, i),
+              onAnswer: (i) =>
+                  ref.read(sessionControllerProvider.notifier).answer(i),
             ),
           ],
         ),

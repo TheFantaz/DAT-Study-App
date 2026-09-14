@@ -1,0 +1,642 @@
+[
+  {
+    "id": "ar-0001",
+    "type": "angle_ranking",
+    "difficulty": 1,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-3-1-2 — angle 4 is 140°, angle 3 is 145°, angle 1 is 150°, angle 2 is 155°.",
+    "payload": {
+      "angles": [
+        150.0,
+        155.0,
+        145.0,
+        140.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        0.0,
+        97.22297726761934,
+        298.1020473370969,
+        118.31084207852236
+      ],
+      "choices": [
+        "3-1-2-4",
+        "3-4-1-2",
+        "3-2-1-4",
+        "4-3-1-2"
+      ],
+      "correct_index": 3
+    }
+  },
+  {
+    "id": "ar-0002",
+    "type": "angle_ranking",
+    "difficulty": 1,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 1-2-4-3 — angle 1 is 57°, angle 2 is 62°, angle 4 is 67°, angle 3 is 72°.",
+    "payload": {
+      "angles": [
+        57.0,
+        62.0,
+        72.0,
+        67.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        88.68659578277605,
+        159.67200058680902,
+        248.3609861220407,
+        130.56904953445556
+      ],
+      "choices": [
+        "2-4-1-3",
+        "3-4-1-2",
+        "1-2-4-3",
+        "4-1-3-2"
+      ],
+      "correct_index": 2
+    }
+  },
+  {
+    "id": "ar-0003",
+    "type": "angle_ranking",
+    "difficulty": 2,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 3-2-4-1 — angle 3 is 108°, angle 2 is 112°, angle 4 is 116°, angle 1 is 120°.",
+    "payload": {
+      "angles": [
+        120.0,
+        112.0,
+        108.0,
+        116.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        337.71329983717374,
+        9.060457510126959,
+        351.32350048342687,
+        0.0
+      ],
+      "choices": [
+        "3-2-4-1",
+        "1-4-2-3",
+        "1-4-3-2",
+        "3-2-1-4"
+      ],
+      "correct_index": 0
+    }
+  },
+  {
+    "id": "ar-0004",
+    "type": "angle_ranking",
+    "difficulty": 1,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 1-2-4-3 — angle 1 is 114°, angle 2 is 119°, angle 4 is 124°, angle 3 is 129°.",
+    "payload": {
+      "angles": [
+        114.0,
+        119.0,
+        129.0,
+        124.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        128.83385268907242,
+        182.17019153062049,
+        324.6474111317943,
+        287.26822913629735
+      ],
+      "choices": [
+        "3-2-4-1",
+        "4-2-3-1",
+        "1-2-4-3",
+        "1-3-4-2"
+      ],
+      "correct_index": 2
+    }
+  },
+  {
+    "id": "ar-0005",
+    "type": "angle_ranking",
+    "difficulty": 2,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 3-1-4-2 — angle 3 is 134°, angle 1 is 138°, angle 4 is 142°, angle 2 is 146°.",
+    "payload": {
+      "angles": [
+        138.0,
+        146.0,
+        134.0,
+        142.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        246.58978358397664,
+        0.0,
+        0.0,
+        347.09093811245737
+      ],
+      "choices": [
+        "4-2-3-1",
+        "4-1-3-2",
+        "2-4-1-3",
+        "3-1-4-2"
+      ],
+      "correct_index": 3
+    }
+  },
+  {
+    "id": "ar-0006",
+    "type": "angle_ranking",
+    "difficulty": 2,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-1-3-2 — angle 4 is 100°, angle 1 is 104°, angle 3 is 108°, angle 2 is 112°.",
+    "payload": {
+      "angles": [
+        104.0,
+        112.0,
+        108.0,
+        100.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        0.0,
+        21.563638111541685,
+        0.0,
+        49.20589862578493
+      ],
+      "choices": [
+        "3-2-1-4",
+        "3-1-2-4",
+        "4-1-3-2",
+        "2-1-4-3"
+      ],
+      "correct_index": 2
+    }
+  },
+  {
+    "id": "ar-0007",
+    "type": "angle_ranking",
+    "difficulty": 1,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-2-3-1 — angle 4 is 33°, angle 2 is 38°, angle 3 is 43°, angle 1 is 48°.",
+    "payload": {
+      "angles": [
+        48.0,
+        38.0,
+        43.0,
+        33.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        36.97395529949303,
+        160.81284055121955,
+        322.2288356471181,
+        35.13105509839861
+      ],
+      "choices": [
+        "4-1-2-3",
+        "1-4-3-2",
+        "4-2-3-1",
+        "1-2-4-3"
+      ],
+      "correct_index": 2
+    }
+  },
+  {
+    "id": "ar-0008",
+    "type": "angle_ranking",
+    "difficulty": 1,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-1-3-2 — angle 4 is 55°, angle 1 is 60°, angle 3 is 65°, angle 2 is 70°.",
+    "payload": {
+      "angles": [
+        60.0,
+        70.0,
+        65.0,
+        55.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        266.6507232748571,
+        26.834141528005052,
+        56.69807712231356,
+        32.785528567682846
+      ],
+      "choices": [
+        "4-1-3-2",
+        "3-4-1-2",
+        "3-2-1-4",
+        "3-1-2-4"
+      ],
+      "correct_index": 0
+    }
+  },
+  {
+    "id": "ar-0009",
+    "type": "angle_ranking",
+    "difficulty": 1,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 2-1-4-3 — angle 2 is 62°, angle 1 is 67°, angle 4 is 72°, angle 3 is 77°.",
+    "payload": {
+      "angles": [
+        67.0,
+        62.0,
+        77.0,
+        72.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        0.0,
+        107.15518753828177,
+        238.1765484174295,
+        118.90409008707577
+      ],
+      "choices": [
+        "3-4-2-1",
+        "4-2-1-3",
+        "2-1-4-3",
+        "1-4-2-3"
+      ],
+      "correct_index": 2
+    }
+  },
+  {
+    "id": "ar-0010",
+    "type": "angle_ranking",
+    "difficulty": 2,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-1-3-2 — angle 4 is 28°, angle 1 is 32°, angle 3 is 36°, angle 2 is 40°.",
+    "payload": {
+      "angles": [
+        32.0,
+        40.0,
+        36.0,
+        28.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        247.42631452967436,
+        311.88461997664285,
+        0.0,
+        0.0
+      ],
+      "choices": [
+        "1-3-2-4",
+        "4-1-3-2",
+        "2-3-1-4",
+        "4-3-1-2"
+      ],
+      "correct_index": 1
+    }
+  },
+  {
+    "id": "ar-0011",
+    "type": "angle_ranking",
+    "difficulty": 3,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-1-3-2 — angle 4 is 54°, angle 1 is 57°, angle 3 is 60°, angle 2 is 63°.",
+    "payload": {
+      "angles": [
+        57.0,
+        63.0,
+        60.0,
+        54.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        235.93883140375343,
+        301.2951876318452,
+        323.99603978105625,
+        15.759063660053963
+      ],
+      "choices": [
+        "4-1-3-2",
+        "2-3-1-4",
+        "3-2-1-4",
+        "1-2-4-3"
+      ],
+      "correct_index": 0
+    }
+  },
+  {
+    "id": "ar-0012",
+    "type": "angle_ranking",
+    "difficulty": 3,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 2-1-3-4 — angle 2 is 45°, angle 1 is 48°, angle 3 is 51°, angle 4 is 54°.",
+    "payload": {
+      "angles": [
+        48.0,
+        45.0,
+        51.0,
+        54.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        309.6832883782863,
+        69.94070128965674,
+        153.2730876238398,
+        176.01172827527395
+      ],
+      "choices": [
+        "2-1-3-4",
+        "1-3-2-4",
+        "1-3-4-2",
+        "3-1-4-2"
+      ],
+      "correct_index": 0
+    }
+  },
+  {
+    "id": "ar-0013",
+    "type": "angle_ranking",
+    "difficulty": 2,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 3-4-1-2 — angle 3 is 36°, angle 4 is 40°, angle 1 is 44°, angle 2 is 48°.",
+    "payload": {
+      "angles": [
+        44.0,
+        48.0,
+        36.0,
+        40.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        0.0,
+        152.2683238328046,
+        0.0,
+        28.77356382038829
+      ],
+      "choices": [
+        "3-4-1-2",
+        "3-4-2-1",
+        "1-2-4-3",
+        "4-3-1-2"
+      ],
+      "correct_index": 0
+    }
+  },
+  {
+    "id": "ar-0014",
+    "type": "angle_ranking",
+    "difficulty": 1,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-1-3-2 — angle 4 is 94°, angle 1 is 99°, angle 3 is 104°, angle 2 is 109°.",
+    "payload": {
+      "angles": [
+        99.0,
+        109.0,
+        104.0,
+        94.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        136.35464322206633,
+        0.0,
+        0.0,
+        238.46511589734126
+      ],
+      "choices": [
+        "3-4-1-2",
+        "1-4-2-3",
+        "4-3-2-1",
+        "4-1-3-2"
+      ],
+      "correct_index": 3
+    }
+  },
+  {
+    "id": "ar-0015",
+    "type": "angle_ranking",
+    "difficulty": 2,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 3-1-2-4 — angle 3 is 100°, angle 1 is 104°, angle 2 is 108°, angle 4 is 112°.",
+    "payload": {
+      "angles": [
+        104.0,
+        108.0,
+        100.0,
+        112.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        0.0,
+        105.7929578112304,
+        14.29989541166148,
+        0.0
+      ],
+      "choices": [
+        "4-1-3-2",
+        "2-4-3-1",
+        "2-4-1-3",
+        "3-1-2-4"
+      ],
+      "correct_index": 3
+    }
+  },
+  {
+    "id": "ar-0016",
+    "type": "angle_ranking",
+    "difficulty": 3,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 1-4-2-3 — angle 1 is 42°, angle 4 is 45°, angle 2 is 48°, angle 3 is 51°.",
+    "payload": {
+      "angles": [
+        42.0,
+        48.0,
+        51.0,
+        45.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        156.727739212312,
+        127.72895069044289,
+        0.0,
+        0.0
+      ],
+      "choices": [
+        "2-3-4-1",
+        "4-1-2-3",
+        "1-4-2-3",
+        "2-4-3-1"
+      ],
+      "correct_index": 2
+    }
+  },
+  {
+    "id": "ar-0017",
+    "type": "angle_ranking",
+    "difficulty": 2,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 1-2-3-4 — angle 1 is 28°, angle 2 is 32°, angle 3 is 36°, angle 4 is 40°.",
+    "payload": {
+      "angles": [
+        28.0,
+        32.0,
+        36.0,
+        40.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        57.765113900263785,
+        0.0,
+        237.37264584306902,
+        0.0
+      ],
+      "choices": [
+        "1-2-3-4",
+        "4-1-2-3",
+        "1-2-4-3",
+        "3-4-2-1"
+      ],
+      "correct_index": 0
+    }
+  },
+  {
+    "id": "ar-0018",
+    "type": "angle_ranking",
+    "difficulty": 3,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-1-2-3 — angle 4 is 120°, angle 1 is 123°, angle 2 is 126°, angle 3 is 129°.",
+    "payload": {
+      "angles": [
+        123.0,
+        126.0,
+        129.0,
+        120.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        189.31195293265674,
+        151.88925277782772,
+        292.7443437834245,
+        118.50246543615383
+      ],
+      "choices": [
+        "4-1-2-3",
+        "3-2-1-4",
+        "3-1-2-4",
+        "2-3-4-1"
+      ],
+      "correct_index": 0
+    }
+  },
+  {
+    "id": "ar-0019",
+    "type": "angle_ranking",
+    "difficulty": 1,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 2-4-3-1 — angle 2 is 54°, angle 4 is 59°, angle 3 is 64°, angle 1 is 69°.",
+    "payload": {
+      "angles": [
+        69.0,
+        54.0,
+        64.0,
+        59.0
+      ],
+      "shared_lines": true,
+      "rotations": [
+        351.0575716061159,
+        0.0,
+        203.93899550069864,
+        335.52773549153625
+      ],
+      "choices": [
+        "1-2-3-4",
+        "2-1-3-4",
+        "2-4-3-1",
+        "2-3-1-4"
+      ],
+      "correct_index": 2
+    }
+  },
+  {
+    "id": "ar-0020",
+    "type": "angle_ranking",
+    "difficulty": 2,
+    "tags": [
+      "angles",
+      "ranking"
+    ],
+    "explanation": "Rank the four angles from smallest to largest. Correct order: 4-3-2-1 — angle 4 is 74°, angle 3 is 78°, angle 2 is 82°, angle 1 is 86°.",
+    "payload": {
+      "angles": [
+        86.0,
+        82.0,
+        78.0,
+        74.0
+      ],
+      "shared_lines": false,
+      "rotations": [
+        130.9551810378215,
+        0.0,
+        100.02372147947979,
+        193.27938867032051
+      ],
+      "choices": [
+        "4-3-1-2",
+        "4-3-2-1",
+        "3-4-1-2",
+        "2-1-3-4"
+      ],
+      "correct_index": 1
+    }
+  }
+]

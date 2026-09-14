@@ -12,8 +12,11 @@ class CategoryOption {
   const CategoryOption(this.type, this.label, this.icon);
 }
 
+/// The question types the user can practice; each maps to a bundled content
+/// file via [type].
 const List<CategoryOption> kCategoryOptions = [
-  CategoryOption('visual_match', 'Visual Matching', Icons.view_in_ar),
+  CategoryOption('visual_match', 'Rotated Cubes', Icons.view_in_ar),
+  CategoryOption('angle_ranking', 'Angles', Icons.architecture),
   // CategoryOption('math', 'Math', Icons.calculate), // Phase 6
   // CategoryOption('mixed', 'Mixed', Icons.shuffle), // Phase 6
 ];
@@ -21,15 +24,29 @@ const List<CategoryOption> kCategoryOptions = [
 const List<int> kDurationsMinutes = [5, 10, 15, 20];
 
 class SessionSetupScreen extends StatefulWidget {
-  const SessionSetupScreen({super.key});
+  /// The type preselected on the home screen (e.g. 'visual_match'), or null
+  /// to default to the first category.
+  final String? initialType;
+
+  const SessionSetupScreen({super.key, this.initialType});
 
   @override
   State<SessionSetupScreen> createState() => _SessionSetupScreenState();
 }
 
 class _SessionSetupScreenState extends State<SessionSetupScreen> {
-  int _categoryIndex = 0;
+  late int _categoryIndex;
   int _durationMinutes = 5;
+
+  @override
+  void initState() {
+    super.initState();
+    final initial = widget.initialType;
+    _categoryIndex = initial == null
+        ? 0
+        : kCategoryOptions.indexWhere((c) => c.type == initial);
+    if (_categoryIndex < 0) _categoryIndex = 0;
+  }
 
   @override
   Widget build(BuildContext context) {

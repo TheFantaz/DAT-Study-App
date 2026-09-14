@@ -52,28 +52,17 @@ class ReviewScreen extends ConsumerWidget {
                           border:
                               Border.all(color: theme.colorScheme.outlineVariant),
                         ),
-                        child: questionPromptView(question, size: 200),
+                        child: questionPromptView(context, question, size: 200),
                       ),
                     ),
                     const SizedBox(height: 16),
-                    GridView.count(
-                      crossAxisCount: 2,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      mainAxisSpacing: 12,
-                      crossAxisSpacing: 12,
-                      childAspectRatio: 1.05,
-                      children: [
-                        for (var i = 0; i < question.choiceCount; i++)
-                          AnswerChoiceButton(
-                            label: choiceLabel(i),
-                            state: _stateFor(review, question, i),
-                            enabled: !review.isRevealed,
-                            onTap: () =>
-                                ref.read(reviewControllerProvider.notifier).answer(i),
-                            child: questionChoiceView(question, i, size: 130),
-                          ),
-                      ],
+                    QuestionAnswerGrid(
+                      question: question,
+                      enabled: !review.isRevealed,
+                      stateFor: (i) => _stateFor(review, question, i),
+                      onAnswer: (i) =>
+                          ref.read(reviewControllerProvider.notifier).answer(i),
+                      figureSize: 130,
                     ),
                     if (review.isRevealed) ...[
                       const SizedBox(height: 16),

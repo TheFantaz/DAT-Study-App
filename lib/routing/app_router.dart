@@ -15,7 +15,8 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/setup',
-      builder: (context, state) => const SessionSetupScreen(),
+      builder: (context, state) =>
+          SessionSetupScreen(initialType: state.extra as String?),
     ),
     GoRoute(
       path: '/quiz',

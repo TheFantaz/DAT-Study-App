@@ -31,22 +31,26 @@ Question _visualMatchQuestion(String id) {
             id: 'A',
             cubes: base,
             rotation: Rotation(x: 20, y: 60, z: 0),
-            isCorrect: true),
+            isCorrect: true,
+            algorithm: ChoiceAlgorithm.rotation),
         VisualChoice(
             id: 'B',
             cubes: [Cube(-1, 0, 0), Cube(-1, 1, 0), Cube(-1, 1, 1), Cube(0, 0, 0)],
             rotation: Rotation(x: 20, y: 60, z: 0),
-            isCorrect: false),
+            isCorrect: false,
+            algorithm: ChoiceAlgorithm.mirror),
         VisualChoice(
             id: 'C',
             cubes: [Cube(0, 0, 0), Cube(1, 0, 0), Cube(1, 1, 0)],
             rotation: Rotation(x: 20, y: 60, z: 0),
-            isCorrect: false),
+            isCorrect: false,
+            algorithm: ChoiceAlgorithm.subtraction),
         VisualChoice(
             id: 'D',
-            cubes: [Cube(0, 0, 0), Cube(1, 0, 0), Cube(2, 0, 0)],
+            cubes: [Cube(0, 0, 0), Cube(1, 0, 0), Cube(2, 0, 0), Cube(2, 1, 0)],
             rotation: Rotation(x: 20, y: 60, z: 0),
-            isCorrect: false),
+            isCorrect: false,
+            algorithm: ChoiceAlgorithm.shift),
       ],
     ),
   );
@@ -86,6 +90,12 @@ void main() {
     expect(session.status, SessionStatus.running);
     expect(session.queue.length, 2);
     expect(session.currentQuestion?.id, isNotNull);
+
+    // Debug builds show which algorithm produced each choice box.
+    for (final label in ['rotate', 'flip', 'remove', 'shift']) {
+      expect(find.text(label), findsOneWidget,
+          reason: 'expected a "$label" algorithm badge on the quiz grid');
+    }
 
     // Answer the first question (choice A, the correct one).
     final firstChoice = find.byType(AnswerChoiceButton).first;
