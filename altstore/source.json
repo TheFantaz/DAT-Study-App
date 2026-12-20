@@ -1,7 +1,7 @@
 {
   "name": "DAT Study App",
   "subtitle": "Automated unsigned builds of DAT Study App",
-  "description": "Personal SideStore/AltStore source for DAT Study App builds published automatically from GitHub Actions.",
+  "description": "Personal AltStore source for DAT Study App builds published automatically from GitHub Actions.",
   "identifier": "com.example.datStudyApp.source",
   "sourceURL": "https://github.com/TheFantaz/DAT-Study-App/releases/latest/download/source.json",
   "iconURL": "https://github.com/TheFantaz/DAT-Study-App/releases/latest/download/icon.png",
@@ -13,7 +13,7 @@
       "subtitle": "Perceptual ability & DAT practice",
       "localizedDescription": "Personal study app for the Dental Admission Test (DAT), including procedural perceptual ability practice and review sessions.",
       "iconURL": "https://github.com/TheFantaz/DAT-Study-App/releases/latest/download/icon.png",
-      "tintColor": "#2563EB",
+      "tintColor": "#3F51B5",
       "category": "education",
       "versions": [
         {

@@ -6,7 +6,7 @@ on:
       - master
       - main
     paths-ignore:
-      - 'sidestore/README.md'
+      - 'altstore/README.md'
       - 'README.md'
       - 'notes-for-me.txt'
       - '*.md'
@@ -81,7 +81,7 @@ jobs:
           unzip -t release-assets/DAT-Study-App-unsigned.ipa | tail -n 5
           cp ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png release-assets/icon.png
 
-      - name: Generate SideStore source.json
+      - name: Generate AltStore source.json
         env:
           REPO: ${{ github.repository }}
           BUILD_DATE: ${{ steps.meta.outputs.build_date }}
@@ -109,7 +109,7 @@ jobs:
           min_os = str(info["MinimumOSVersion"])
 
           base_url = f"https://github.com/{repo}/releases/latest/download"
-          source = json.loads(pathlib.Path("sidestore/source.json").read_text(encoding="utf-8"))
+          source = json.loads(pathlib.Path("altstore/source.json").read_text(encoding="utf-8"))
           source["sourceURL"] = f"{base_url}/source.json"
           source["iconURL"] = f"{base_url}/icon.png"
 
@@ -144,7 +144,7 @@ jobs:
             Automated unsigned iOS build from commit `${{ github.sha }}`.
 
             - **Version:** `${{ steps.meta.outputs.build_name }}` (build `${{ steps.meta.outputs.build_number }}`)
-            - **SideStore Source URL:** `https://github.com/${{ github.repository }}/releases/latest/download/source.json`
+            - **AltStore Source URL:** `https://github.com/${{ github.repository }}/releases/latest/download/source.json`
             - **IPA Download:** `https://github.com/${{ github.repository }}/releases/latest/download/DAT-Study-App-unsigned.ipa`
           draft: false
           prerelease: false
