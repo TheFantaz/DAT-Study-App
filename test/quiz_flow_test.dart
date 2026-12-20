@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:dat_study_app/logic/generators/session_question_generator.dart';
 import 'package:dat_study_app/logic/providers.dart';
 import 'package:dat_study_app/logic/session_controller.dart';
 import 'package:dat_study_app/main.dart';
@@ -56,6 +57,19 @@ Question _visualMatchQuestion(String id) {
   );
 }
 
+class _FixedGenerator extends SessionQuestionGenerator {
+  final List<Question> items;
+  const _FixedGenerator(this.items);
+
+  @override
+  List<Question> generateSession({
+    required String type,
+    required int seconds,
+    int? count,
+  }) =>
+      items.where((q) => q.type == type).toList();
+}
+
 void main() {
   setUpAll(() async {
     await initTestHive();
@@ -69,7 +83,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          questionsProvider.overrideWith((ref) async => [q1, q2]),
+          questionGeneratorProvider.overrideWithValue(_FixedGenerator([q1, q2])),
         ],
         child: const DatStudyApp(),
       ),

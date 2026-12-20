@@ -208,10 +208,15 @@ class AngleRankingPayload extends QuestionPayload {
   final bool sharedLines;
 
   /// Display orientation of each wedge, in degrees: the whole figure is
-  /// rotated about its own center (so it stays in place). 0 = canonical
-  /// orientation. At least two angles per question are typically rotated so
-  /// the set does not share one obvious orientation.
+  /// rotated about its center. 0 = canonical orientation.
   final List<double> rotations;
+
+  /// Optional per-angle ray length multipliers `[ray1Scale, ray2Scale]` in
+  /// `(0, 1]` relative to the maximum ray length. When empty (legacy JSON),
+  /// all rays render at full length `1.0`. Official DAT questions intentionally
+  /// vary leg lengths both across angles and between the two rays of a single
+  /// angle so test-takers cannot rely on endpoint chord distance.
+  final List<List<double>> rayLengths;
 
   /// The four answer permutations, e.g. ["1-2-3-4", "2-1-3-4", ...].
   final List<String> choices;
@@ -225,6 +230,7 @@ class AngleRankingPayload extends QuestionPayload {
     required this.choices,
     required this.correctIndex,
     this.rotations = const [],
+    this.rayLengths = const [],
   });
 
   factory AngleRankingPayload.fromJson(Map<String, dynamic> json) =>
@@ -236,6 +242,11 @@ class AngleRankingPayload extends QuestionPayload {
         rotations: (json['rotations'] as List<dynamic>? ?? const [])
             .map((e) => (e as num).toDouble())
             .toList(),
+        rayLengths: (json['ray_lengths'] as List<dynamic>? ?? const [])
+            .map((pair) => (pair as List<dynamic>)
+                .map((v) => (v as num).toDouble())
+                .toList())
+            .toList(),
         choices: (json['choices'] as List<dynamic>?)?.cast<String>() ??
             const [],
         correctIndex: (json['correct_index'] as num?)?.toInt() ?? 0,
@@ -246,6 +257,7 @@ class AngleRankingPayload extends QuestionPayload {
         'angles': angles,
         'shared_lines': sharedLines,
         'rotations': rotations,
+        if (rayLengths.isNotEmpty) 'ray_lengths': rayLengths,
         'choices': choices,
         'correct_index': correctIndex,
       };
@@ -254,6 +266,16 @@ class AngleRankingPayload extends QuestionPayload {
   /// payload carries no rotation data (legacy content).
   double rotationFor(int label) =>
       label >= 1 && label <= rotations.length ? rotations[label - 1] : 0;
+
+  /// The `(ray1Scale, ray2Scale)` multipliers for the angle labeled [label]
+  /// (1-based), defaulting to `(1.0, 1.0)` when absent.
+  (double, double) rayLengthsFor(int label) {
+    final idx = label - 1;
+    if (idx >= 0 && idx < rayLengths.length && rayLengths[idx].length >= 2) {
+      return (rayLengths[idx][0], rayLengths[idx][1]);
+    }
+    return (1.0, 1.0);
+  }
 
   /// The labels (1-4) in increasing angle order, e.g. "2-1-3-4".
   String get correctRanking => choices[correctIndex];

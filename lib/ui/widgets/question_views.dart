@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../logic/generators/angle_ranking_generator.dart';
 import '../../models/question.dart';
 import 'angle_figure_view.dart';
 import 'answer_choice_button.dart';
@@ -52,9 +53,10 @@ Widget questionChoiceView(
         child: Text(
           payload.choices[index],
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                letterSpacing: 2,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w600,
+                letterSpacing: 1.5,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
         ),
       ),
@@ -99,43 +101,61 @@ Widget _angleRankingPrompt(BuildContext context, AngleRankingPayload payload,
     double size) {
   final theme = Theme.of(context);
 
-  // Four identical plain wedges in a 2x2 grid. Each wedge is a square sized
-  // from half the available width (capped by [size]) so the figures are as
-  // large as possible — especially on phones, where a 4-in-a-row layout
-  // leaves each angle tiny.
+  // Four plain wedges in a 2x2 grid with consistent spacing (capped on wide
+  // screens so angles stay close enough to compare easily).
   final figure = LayoutBuilder(
     builder: (context, constraints) {
       const spacing = 16.0;
-      final perWedge = math.min(size, (constraints.maxWidth - spacing) / 2);
-      Widget cell(int index) => Column(
+      final available =
+          ((constraints.maxWidth - spacing) / 2).clamp(0.0, size).toDouble();
+      final perWedge = available;
+      Widget cell(int index) {
+        final label = index + 1;
+        final (r1, r2) = payload.rayLengthsFor(label);
+        return Semantics(
+          label: 'Angle $label',
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               AngleWedgeView(
                 measure: payload.angles[index],
-                rotation: payload.rotationFor(index + 1),
+                rotation: payload.sharedLines ? 0 : payload.rotationFor(label),
+                ray1Scale: r1,
+                ray2Scale: r2,
                 size: perWedge,
               ),
               const SizedBox(height: 4),
               Text(
-                '${index + 1}',
+                '$label',
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: theme.colorScheme.onSurfaceVariant,
+                  color: theme.colorScheme.onSurface,
                 ),
               ),
             ],
-          );
+          ),
+        );
+      }
+
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [cell(0), cell(1)],
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              cell(0),
+              const SizedBox(width: spacing),
+              cell(1),
+            ],
           ),
-          SizedBox(height: spacing),
+          const SizedBox(height: spacing),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [cell(2), cell(3)],
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              cell(2),
+              const SizedBox(width: spacing),
+              cell(3),
+            ],
           ),
         ],
       );
@@ -152,26 +172,25 @@ Widget _angleRankingPrompt(BuildContext context, AngleRankingPayload payload,
 }
 
 /// Debug-only answers for Angle Ranking: every angle's measure and the correct
-/// ranking, rendered small and upside down so a test taker glancing at the
-/// screen is not spoiled while the developer can verify the question.
+/// ranking, rendered small and rotated 180° as a single block so turning the
+/// device upside down reads cleanly in order without spoiling a glance.
 Widget _angleRankingDebug(AngleRankingPayload payload) {
-  final style = const TextStyle(fontSize: 9, color: Colors.grey);
+  const style = TextStyle(fontSize: 9, color: Colors.grey);
   final lines = <String>[
     for (var i = 0; i < payload.angles.length; i++)
-      '${i + 1}: ${payload.angles[i].round()}°',
+      '${i + 1}: ${AngleRankingGenerator.formatAngleDegrees(payload.angles[i])}',
     'ANSWER: ${payload.correctRanking}',
   ];
   return Padding(
     padding: const EdgeInsets.only(top: 8),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final line in lines)
-          Transform.rotate(
-            angle: math.pi,
-            child: Center(child: Text(line, style: style)),
-          ),
-      ],
+    child: Transform.rotate(
+      angle: math.pi,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final line in lines) Text(line, style: style),
+        ],
+      ),
     ),
   );
 }
@@ -202,15 +221,30 @@ class QuestionAnswerGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (question.payload is AngleRankingPayload) {
-      return Row(
+      // Equal-width 2x2 grid keeps permutation text large and readable on
+      // narrow phones, with identical sizing across all choices.
+      final count = question.choiceCount;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          for (var i = 0; i < question.choiceCount; i++)
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(left: i == 0 ? 0 : 8),
-                child: SizedBox(height: 96, child: _choiceButton(context, i)),
-              ),
+          for (var row = 0; row < count; row += 2) ...[
+            if (row > 0) const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: SizedBox(height: 64, child: _choiceButton(context, row)),
+                ),
+                const SizedBox(width: 8),
+                if (row + 1 < count)
+                  Expanded(
+                    child: SizedBox(
+                        height: 64, child: _choiceButton(context, row + 1)),
+                  )
+                else
+                  const Expanded(child: SizedBox.shrink()),
+              ],
             ),
+          ],
         ],
       );
     }

@@ -52,10 +52,16 @@ class ReviewScreen extends ConsumerWidget {
                           border:
                               Border.all(color: theme.colorScheme.outlineVariant),
                         ),
-                        child: questionPromptView(context, question, size: 200),
+                        child: questionPromptView(context, question, size: 220),
                       ),
                     ),
                     const SizedBox(height: 16),
+                    Text(
+                      questionPromptInstruction(question),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 12),
                     QuestionAnswerGrid(
                       question: question,
                       enabled: !review.isRevealed,

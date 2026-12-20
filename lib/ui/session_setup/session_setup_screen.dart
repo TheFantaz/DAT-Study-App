@@ -21,7 +21,14 @@ const List<CategoryOption> kCategoryOptions = [
   // CategoryOption('mixed', 'Mixed', Icons.shuffle), // Phase 6
 ];
 
-const List<int> kDurationsMinutes = [5, 10, 15, 20];
+const List<int> kDurationsSeconds = [90, 180, 300, 600, 900, 1200];
+
+String formatDurationLabel(int seconds) {
+  final minutes = seconds ~/ 60;
+  final remainder = seconds % 60;
+  if (remainder == 0) return '$minutes min';
+  return '$minutes:${remainder.toString().padLeft(2, '0')}';
+}
 
 class SessionSetupScreen extends StatefulWidget {
   /// The type preselected on the home screen (e.g. 'visual_match'), or null
@@ -36,7 +43,7 @@ class SessionSetupScreen extends StatefulWidget {
 
 class _SessionSetupScreenState extends State<SessionSetupScreen> {
   late int _categoryIndex;
-  int _durationMinutes = 5;
+  int _durationSeconds = 300;
 
   @override
   void initState() {
@@ -72,12 +79,13 @@ class _SessionSetupScreenState extends State<SessionSetupScreen> {
               const SizedBox(height: 12),
               Wrap(
                 spacing: 12,
+                runSpacing: 12,
                 children: [
-                  for (final m in kDurationsMinutes)
+                  for (final s in kDurationsSeconds)
                     ChoiceChip(
-                      label: Text('$m min'),
-                      selected: _durationMinutes == m,
-                      onSelected: (_) => setState(() => _durationMinutes = m),
+                      label: Text(formatDurationLabel(s)),
+                      selected: _durationSeconds == s,
+                      onSelected: (_) => setState(() => _durationSeconds = s),
                     ),
                 ],
               ),
@@ -89,7 +97,7 @@ class _SessionSetupScreenState extends State<SessionSetupScreen> {
                     '/quiz',
                     extra: SessionConfig(
                       type: category.type,
-                      seconds: _durationMinutes * 60,
+                      seconds: _durationSeconds,
                     ),
                   );
                 },

@@ -27,13 +27,16 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   }
 
   Future<void> _start() async {
-    final all = await ref.read(questionsProvider.future);
+    final generated = ref.read(questionGeneratorProvider).generateSession(
+          type: widget.config.type,
+          seconds: widget.config.seconds,
+        );
     if (!mounted) return;
-    final pool = all.where((q) => q.type == widget.config.type).toList();
     ref.read(sessionControllerProvider.notifier).start(
           type: widget.config.type,
           seconds: widget.config.seconds,
-          pool: pool,
+          pool: generated,
+          shuffle: false,
         );
     setState(() => _started = true);
   }

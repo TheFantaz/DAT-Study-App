@@ -111,14 +111,20 @@ class SessionController extends Notifier<SessionState> {
     return const SessionState();
   }
 
-  void start({required String type, required int seconds, required List<Question> pool}) {
-    final shuffled = List<Question>.of(pool)..shuffle(Random());
+  void start({
+    required String type,
+    required int seconds,
+    required List<Question> pool,
+    bool shuffle = true,
+  }) {
+    final queue = List<Question>.of(pool);
+    if (shuffle) queue.shuffle(Random());
     state = SessionState(
       status: SessionStatus.running,
       type: type,
       targetSeconds: seconds,
       remainingSeconds: seconds,
-      queue: shuffled,
+      queue: queue,
       currentIndex: 0,
       correctCount: 0,
       missedQuestionIds: {},

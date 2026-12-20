@@ -1,0 +1,155 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths-ignore:
+      - 'sidestore/README.md'
+      - 'README.md'
+      - 'notes-for-me.txt'
+      - '*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-unsigned-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build & Publish Unsigned IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze code
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Read build metadata
+        id: meta
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib, datetime
+
+          pubspec = pathlib.Path("pubspec.yaml").read_text(encoding="utf-8")
+          m_ver = re.search(r"^version:\s*([0-9]+\.[0-9]+\.[0-9]+)(?:\+([0-9]+))?", pubspec, re.M)
+          if not m_ver:
+              raise SystemExit("Could not parse version from pubspec.yaml")
+          build_name = m_ver.group(1)
+          build_number = os.environ["RUN_NUMBER"]
+          build_date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"build_name={build_name}\n")
+              out.write(f"build_number={build_number}\n")
+              out.write(f"build_date={build_date}\n")
+          PY
+
+      - name: Build unsigned iOS release
+        run: |
+          flutter build ios --release --no-codesign \
+            --build-name="${{ steps.meta.outputs.build_name }}" \
+            --build-number="${{ steps.meta.outputs.build_number }}"
+
+      - name: Package IPA and verify archive
+        run: |
+          rm -rf release-assets _ipa_stage
+          mkdir -p release-assets _ipa_stage/Payload
+          cp -R build/ios/iphoneos/Runner.app _ipa_stage/Payload/Runner.app
+          (cd _ipa_stage && zip -qry ../release-assets/DAT-Study-App-unsigned.ipa Payload)
+          rm -rf _ipa_stage
+          unzip -t release-assets/DAT-Study-App-unsigned.ipa | tail -n 5
+          cp ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png release-assets/icon.png
+
+      - name: Generate SideStore source.json
+        env:
+          REPO: ${{ github.repository }}
+          BUILD_DATE: ${{ steps.meta.outputs.build_date }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, plistlib, subprocess, zipfile
+
+          repo = os.environ["REPO"]
+          build_date = os.environ["BUILD_DATE"]
+          commit_sha = os.environ["COMMIT_SHA"][:7]
+          commit_msg = subprocess.check_output(
+              ["git", "log", "-1", "--pretty=%s"], text=True
+          ).strip()
+
+          ipa_path = pathlib.Path("release-assets/DAT-Study-App-unsigned.ipa")
+          ipa_size = ipa_path.stat().st_size
+
+          with zipfile.ZipFile(ipa_path, "r") as zf:
+              info = plistlib.loads(zf.read("Payload/Runner.app/Info.plist"))
+
+          bundle_id = info["CFBundleIdentifier"]
+          short_version = info["CFBundleShortVersionString"]
+          build_version = str(info["CFBundleVersion"])
+          min_os = str(info["MinimumOSVersion"])
+
+          base_url = f"https://github.com/{repo}/releases/latest/download"
+          source = json.loads(pathlib.Path("sidestore/source.json").read_text(encoding="utf-8"))
+          source["sourceURL"] = f"{base_url}/source.json"
+          source["iconURL"] = f"{base_url}/icon.png"
+
+          app = source["apps"][0]
+          app["bundleIdentifier"] = bundle_id
+          app["iconURL"] = f"{base_url}/icon.png"
+          app["versions"] = [
+              {
+                  "version": short_version,
+                  "buildVersion": build_version,
+                  "date": build_date,
+                  "localizedDescription": f"Build {build_version} ({commit_sha}): {commit_msg}",
+                  "downloadURL": f"{base_url}/DAT-Study-App-unsigned.ipa",
+                  "size": ipa_size,
+                  "minOSVersion": min_os,
+              }
+          ]
+
+          out_path = pathlib.Path("release-assets/source.json")
+          out_path.write_text(json.dumps(source, indent=2) + "\n", encoding="utf-8")
+          print(out_path.read_text(encoding="utf-8"))
+          PY
+
+      - name: Publish rolling GitHub Release
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: latest
+          name: "DAT Study App v${{ steps.meta.outputs.build_name }} (build ${{ steps.meta.outputs.build_number }})"
+          body: |
+            Automated unsigned iOS build from commit `${{ github.sha }}`.
+
+            - **Version:** `${{ steps.meta.outputs.build_name }}` (build `${{ steps.meta.outputs.build_number }}`)
+            - **SideStore Source URL:** `https://github.com/${{ github.repository }}/releases/latest/download/source.json`
+            - **IPA Download:** `https://github.com/${{ github.repository }}/releases/latest/download/DAT-Study-App-unsigned.ipa`
+          draft: false
+          prerelease: false
+          make_latest: "true"
+          files: |
+            release-assets/DAT-Study-App-unsigned.ipa
+            release-assets/source.json
+            release-assets/icon.png

@@ -1,0 +1,35 @@
+{
+  "name": "DAT Study App",
+  "subtitle": "Automated unsigned builds of DAT Study App",
+  "description": "Personal SideStore/AltStore source for DAT Study App builds published automatically from GitHub Actions.",
+  "identifier": "com.example.datStudyApp.source",
+  "sourceURL": "https://github.com/TheFantaz/DAT-Study-App/releases/latest/download/source.json",
+  "iconURL": "https://github.com/TheFantaz/DAT-Study-App/releases/latest/download/icon.png",
+  "apps": [
+    {
+      "name": "DAT Study App",
+      "bundleIdentifier": "com.example.datStudyApp",
+      "developerName": "TheFantaz",
+      "subtitle": "Perceptual ability & DAT practice",
+      "localizedDescription": "Personal study app for the Dental Admission Test (DAT), including procedural perceptual ability practice and review sessions.",
+      "iconURL": "https://github.com/TheFantaz/DAT-Study-App/releases/latest/download/icon.png",
+      "tintColor": "#2563EB",
+      "category": "education",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-12-20T08:53:47Z",
+          "localizedDescription": "Template entry. Automated GitHub Actions builds replace this release asset with the latest commit summary, build number, date, and IPA size.",
+          "downloadURL": "https://github.com/TheFantaz/DAT-Study-App/releases/latest/download/DAT-Study-App-unsigned.ipa",
+          "size": 7044997,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ]
+}
