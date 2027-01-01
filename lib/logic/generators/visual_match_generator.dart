@@ -142,6 +142,7 @@ class VisualMatchGenerator {
       ];
 
   static bool _isRotationOf(List<Cube> a, List<Cube> b) =>
+      a.length == b.length &&
       _rotations.any((m) => sameShape(rotateCubes(a, m), b));
 
   static bool _isChiral(List<Cube> base) => ![0, 1, 2].any((axis) {
@@ -206,7 +207,7 @@ class VisualMatchGenerator {
     final allSets = [correct, mirror, subtract, shift];
     for (var i = 0; i < allSets.length; i++) {
       for (var j = i + 1; j < allSets.length; j++) {
-        if (sameShape(allSets[i], allSets[j])) return null;
+        if (_isRotationOf(allSets[i], allSets[j])) return null;
       }
     }
 
@@ -330,7 +331,7 @@ class VisualMatchGenerator {
     for (final axis in axes) {
       final mirrored = [for (final c in base) _negate(c, axis)];
       if (_isRotationOf(base, mirrored)) continue;
-      if (excluded.every((e) => !sameShape(mirrored, e))) return mirrored;
+      if (excluded.every((e) => !_isRotationOf(mirrored, e))) return mirrored;
     }
     return null;
   }
@@ -379,7 +380,7 @@ class VisualMatchGenerator {
         final candidate = [...without, moved];
         if (!isFaceConnected(candidate)) continue;
         if (_isRotationOf(base, candidate)) continue;
-        if (excluded.any((e) => sameShape(candidate, e))) continue;
+        if (excluded.any((e) => _isRotationOf(candidate, e))) continue;
         return candidate;
       }
     }

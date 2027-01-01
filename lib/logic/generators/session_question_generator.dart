@@ -2,6 +2,9 @@ import 'dart:math';
 
 import '../../models/question.dart';
 import 'angle_ranking_generator.dart';
+import 'cube_counting_generator.dart';
+import 'hole_punching_generator.dart';
+import 'keyhole_generator.dart';
 import 'visual_match_generator.dart';
 
 /// Generates fresh question batches on demand for new practice sessions.
@@ -23,6 +26,21 @@ class SessionQuestionGenerator {
         return VisualMatchGenerator.generateBatch(targetCount, rand: rand);
       case 'angle_ranking':
         return AngleRankingGenerator.generateBatch(targetCount, rand: rand);
+      case 'cube_counting':
+        return CubeCountingGenerator.generateBatch(
+          count: targetCount,
+          rng: rand,
+        );
+      case 'hole_punching':
+        return HolePunchingGenerator.generateBatch(
+          count: targetCount,
+          rng: rand,
+        );
+      case 'keyhole':
+        return KeyholeGenerator.generateBatch(
+          count: targetCount,
+          rng: rand,
+        );
       default:
         return const [];
     }
@@ -37,6 +55,11 @@ class SessionQuestionGenerator {
         return (seconds / 12).ceil().clamp(20, 100);
       case 'visual_match':
         return (seconds / 15).ceil().clamp(20, 45);
+      case 'cube_counting':
+        return (seconds / 60).ceil().clamp(1, 15) * 3;
+      case 'hole_punching':
+      case 'keyhole':
+        return (seconds / 20).ceil().clamp(10, 30);
       default:
         return 0;
     }

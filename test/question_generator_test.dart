@@ -109,7 +109,7 @@ void main() {
       for (var i = 0; i < p.choices.length; i++) {
         expect(hiddenCubes(p.choices[i].cubes, p.choices[i].rotation), isEmpty);
         for (var j = i + 1; j < p.choices.length; j++) {
-          expect(sameShape(p.choices[i].cubes, p.choices[j].cubes), isFalse);
+          expect(isLatticeRotationOf(p.choices[i].cubes, p.choices[j].cubes), isFalse);
         }
       }
 
@@ -119,6 +119,27 @@ void main() {
         ChoiceAlgorithm.subtraction,
         ChoiceAlgorithm.shift,
       });
+    }
+  });
+
+  test('VisualMatchGenerator choices are pairwise non-congruent under SO(3) (regression for seeds 26, 52, 72, 81)', () {
+    for (final seed in [26, 52, 72, 81]) {
+      final q = VisualMatchGenerator.generateOne(
+        rand: Random(seed),
+        id: 'vm-reg-$seed',
+      );
+      final p = q.payload as VisualMatchPayload;
+      for (var i = 0; i < p.choices.length; i++) {
+        for (var j = i + 1; j < p.choices.length; j++) {
+          expect(
+            isLatticeRotationOf(p.choices[i].cubes, p.choices[j].cubes),
+            isFalse,
+            reason:
+                'seed=$seed: ${p.choices[i].id}(${p.choices[i].algorithm.name}) '
+                'is a 3D rotation of ${p.choices[j].id}(${p.choices[j].algorithm.name})',
+          );
+        }
+      }
     }
   });
 

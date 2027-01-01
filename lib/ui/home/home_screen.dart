@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../logic/progress_providers.dart';
 import '../../logic/review_controller.dart';
+import '../../logic/session_controller.dart';
+import '../session_setup/session_setup_screen.dart';
 
 /// The practice types offered at startup, in the order shown.
 class PracticeType {
@@ -17,6 +19,9 @@ class PracticeType {
 const List<PracticeType> kPracticeTypes = [
   PracticeType('visual_match', 'Rotated Cubes', Icons.view_in_ar),
   PracticeType('angle_ranking', 'Angles', Icons.architecture),
+  PracticeType('cube_counting', 'Cube Counting', Icons.layers),
+  PracticeType('hole_punching', 'Hole Punching', Icons.blur_circular),
+  PracticeType('keyhole', 'Keyhole', Icons.meeting_room_outlined),
 ];
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -29,6 +34,22 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   String _selectedType = kPracticeTypes.first.type;
 
+  Future<void> _openDurationPopup() async {
+    final selectedOption = kPracticeTypes.firstWhere(
+      (option) => option.type == _selectedType,
+    );
+    final seconds = await showDurationSetupDialog(
+      context,
+      categoryLabel: selectedOption.label,
+      categoryIcon: selectedOption.icon,
+    );
+    if (seconds == null || !mounted) return;
+    context.go(
+      '/quiz',
+      extra: SessionConfig(type: _selectedType, seconds: seconds),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -39,18 +60,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: constraints.maxHeight - 48,
-              ),
-              child: IntrinsicHeight(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 24),
                     Text(
                       'DAT Study',
                       textAlign: TextAlign.center,
@@ -64,10 +82,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       style: theme.textTheme.titleMedium
                           ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 20),
                     Card(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 20),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
@@ -87,7 +105,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
                     Text(
                       'What do you want to practice?',
                       style: theme.textTheme.titleMedium,
@@ -101,36 +119,63 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             setState(() => _selectedType = option.type),
                       ),
                     if (dueCount > 0) ...[
-                      const SizedBox(height: 16),
-                      OutlinedButton.icon(
+                      const SizedBox(height: 12),
+                      OutlinedButton(
                         onPressed: () {
                           final due = dueAsync.valueOrNull ?? const [];
                           ref.read(reviewControllerProvider.notifier).start(due);
                           context.go('/review');
                         },
-                        icon: const Icon(Icons.autorenew),
-                        label: Text('Review due ($dueCount)'),
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          alignment: Alignment.centerLeft,
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.autorenew),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text('Review due ($dueCount)'),
+                                  Text(
+                                    'Untimed · instant feedback',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Icon(
+                              Icons.chevron_right,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                    const Spacer(),
-                    FilledButton.icon(
-                      onPressed: () =>
-                          context.go('/setup', extra: _selectedType),
-                      icon: const Icon(Icons.play_arrow),
-                      label: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 14),
-                        child:
-                            Text('Start Practice', style: TextStyle(fontSize: 18)),
-                      ),
-                    ),
                   ],
                 ),
               ),
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+              child: FilledButton.icon(
+                onPressed: _openDurationPopup,
+                icon: const Icon(Icons.play_arrow),
+                label: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 14),
+                  child: Text('Start Practice', style: TextStyle(fontSize: 18)),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -157,7 +202,7 @@ class _TypeChoiceTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: selected ? scheme.primaryContainer : scheme.surface,
             border: Border.all(
@@ -171,9 +216,10 @@ class _TypeChoiceTile extends StatelessWidget {
               Icon(option.icon,
                   color: selected ? scheme.primary : scheme.onSurfaceVariant),
               const SizedBox(width: 16),
-              Text(option.label,
-                  style: Theme.of(context).textTheme.titleMedium),
-              const Spacer(),
+              Expanded(
+                child: Text(option.label,
+                    style: Theme.of(context).textTheme.titleMedium),
+              ),
               if (selected) Icon(Icons.check_circle, color: scheme.primary),
             ],
           ),
